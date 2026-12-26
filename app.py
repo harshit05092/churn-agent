@@ -2,11 +2,11 @@
 
     streamlit run app.py
 
-Set up and changed only in the chat; the other two pages just show. Without APP_PASSWORD
-the app stays shut: it holds customers' phone numbers, and the chat spends the model key.
+Set up and changed only in the chat; the other two pages just show. There is no password:
+anyone who can open the page can see the customers, change the automation and spend the
+model key.
 """
 
-import hmac
 import os
 from typing import Any
 
@@ -42,24 +42,6 @@ HELLO = ("Hello! I find customers who may have stopped buying, and keep that lis
 def schedule() -> Any:
     """One schedule for the whole server, however many pages are open."""
     return auto.start_in_background()
-
-
-def signed_in() -> bool:
-    password = secret("APP_PASSWORD")
-    if not password:
-        st.error("APP_PASSWORD is not set, so the app stays shut.")
-        return False
-    if st.session_state.get("ok"):
-        return True
-    st.title("Churn agent")
-    with st.form("login"):
-        typed = st.text_input("Password", type="password")
-        if st.form_submit_button("Open"):
-            if hmac.compare_digest(typed.encode(), password.encode()):
-                st.session_state.ok = True
-                st.rerun()
-            st.error("Wrong password.")
-    return False
 
 
 def table(rows: list[dict[str, Any]]) -> None:
@@ -197,6 +179,5 @@ def automation_page() -> None:
                    "Medium": r["medium"], "Low": r["low"], "Left out": r["left_out"], "Note": r["note"]} for r in store.runs()], hide_index=True, width="stretch")
 
 
-if signed_in():
-    schedule()
-    {"Chat": chat_page, "Customers": customers_page, "Automation": automation_page}[side()]()
+schedule()
+{"Chat": chat_page, "Customers": customers_page, "Automation": automation_page}[side()]()

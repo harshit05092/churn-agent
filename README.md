@@ -18,7 +18,6 @@ out) and the schedule. Code does all the maths, so the same orders always give t
 
     OPENROUTER_API_KEY=...
     OPENROUTER_MODEL=anthropic/claude-haiku-5.5
-    APP_PASSWORD=...          # without it the page stays shut
     ORDERS_SOURCE=...         # optional: a CSV link or file, read again before every run
     CHURN_TIMEZONE=...        # optional, Asia/Kolkata if not set
 
@@ -30,11 +29,11 @@ Main file: `app.py`. Under Advanced settings, choose Python 3.13 and add the sec
 
     OPENROUTER_API_KEY = "..."
     OPENROUTER_MODEL = "anthropic/claude-haiku-5.5"
-    APP_PASSWORD = "..."
 
 The app sleeps when nobody visits, so scheduled runs stop, and its disk is wiped on a restart:
-orders, chat, approved versions and sheets are lost. Everyone with the password shares one
-automation. Use made-up orders there, not real customers.
+orders, chat, approved versions and sheets are lost. There is no password: anyone with the
+link shares one automation, sees its customers and spends the model key, so set a spending limit
+on the key. Use made-up orders there, not real customers.
 
 ## Use
 
