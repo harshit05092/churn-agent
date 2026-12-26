@@ -200,6 +200,11 @@ class Kept(unittest.TestCase):
         self.assertIn("20 days old", auto.stale_note(TODAY - timedelta(days=20), TODAY))
         self.assertEqual(auto.stale_note(TODAY, TODAY), "")
 
+    def test_demo_database_is_fresh_on_any_day(self):
+        for today in (TODAY, date(2028, 2, 29)):
+            orders = make_data.demo_orders(today)
+            self.assertEqual((max(o.day for o in orders), len({o.customer for o in orders})), (today, 300))
+
     def test_summary_counts(self):
         self.assertEqual(summarise([order("a", 40), order("a", 10), order("b", 5)], TODAY)["bought_more_than_once"], 1)
         self.assertEqual(sum(counts(score_all(store.load_orders(), Automation.make(GOOD), TODAY)[0]).values()), 300)

@@ -37,7 +37,8 @@ on the key. Use made-up orders there, not real customers.
 
 ## Use
 
-1. Add an order sheet (CSV or Excel, a Shopify order export works), or try made-up orders.
+1. The demo orders load by themselves. To use your own, add an order sheet at the side (CSV or
+   Excel, a Shopify order export works).
 2. Say in the chat what you sell and how long the main product lasts.
 3. Check the card: the rules, the counts, a test on old data. Press Approve, or say what to change.
 4. Later, change it by chat: "make High start at 3", "run it daily at 8", "go back to version 1".
@@ -60,5 +61,7 @@ A change is live only after you approve it. Every approved version is kept.
 
 - `app.py`: the page. `agent.py`: the chat, its prompt and tools.
 - `scoring.py`: the maths. `orders.py`: reads the sheet. `automation.py`: the schedule and the Excel file.
-- `store.py`: the SQLite file, in `data/`. `make_data.py`: made-up orders.
+- `store.py`: the SQLite file, in `data/`. `demo_orders.db`: the made-up
+  order database (300 customers). Its dates are moved on loading, so the newest order is today's.
+- `make_data.py`: makes `demo_orders.db`.
 - `test_churn.py`: `python -m unittest`.

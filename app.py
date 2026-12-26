@@ -35,7 +35,7 @@ from orders import BadSheet, read_orders  # noqa: E402
 COLUMNS = {"risk": "Risk", "name": "Name", "contact": "Contact", "orders": "Orders", "total_spent": "Total spent",
            "last_order": "Last order", "days_since": "Days since", "usual_days": "Usual days", "basis": "Usual days from", "score": "Score"}
 HELLO = ("Hello! I find customers who may have stopped buying, and keep that list fresh for you. "
-         "Add your order sheet at the side, then tell me what you sell and how long your main product lasts.")
+         "Demo orders are already loaded, so just tell me what you sell and how long your main product lasts.")
 
 
 @st.cache_resource
@@ -58,6 +58,10 @@ def take_orders(name: str, data: bytes) -> None:
     st.session_state.sheet = ("ok", ". ".join([f"{len(orders)} orders added", *notes]) + ".")
 
 
+def use_demo_orders() -> None:
+    store.save_orders(make_data.demo_orders(store.now().date()))
+
+
 def side() -> str:
     with st.sidebar:
         st.title("🔁 Churn agent")
@@ -74,8 +78,9 @@ def side() -> str:
             if st.form_submit_button("Add orders") and sheet:
                 take_orders(sheet.name, sheet.getvalue())
                 st.rerun()
-        if not orders and st.button("Try with made-up orders"):
-            take_orders("sample.csv", make_data.sample(store.now().date()).encode())
+        if st.button("Use the demo orders"):
+            use_demo_orders()
+            st.session_state.sheet = ("ok", "The demo orders are loaded.")
             st.rerun()
         if note := st.session_state.get("sheet"):
             (st.success if note[0] == "ok" else st.error)(note[1])
@@ -179,5 +184,7 @@ def automation_page() -> None:
                    "Medium": r["medium"], "Low": r["low"], "Left out": r["left_out"], "Note": r["note"]} for r in store.runs()], hide_index=True, width="stretch")
 
 
+if not store.load_orders() and not os.environ.get("ORDERS_SOURCE"):
+    use_demo_orders()
 schedule()
 {"Chat": chat_page, "Customers": customers_page, "Automation": automation_page}[side()]()

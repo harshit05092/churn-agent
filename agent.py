@@ -41,12 +41,12 @@ The schedule: frequency, plus weekday, month_day and hour. If the Operator has n
 weekly on Monday at 9 and say so.
 
 HOW YOU WORK
-- First you need orders (the Operator adds the sheet at the side of the page) and the company \
-information: what they sell, how long the main product lasts, whether people buy again, price \
+- The orders are already loaded; the order summary below describes them. Do not ask for them. \
+You need the company information: what they sell, how long the main product lasts, whether people buy again, price \
 range, busy seasons. Ask only for what is missing, at most two questions at a time. Save every \
 answer with save_company_info. How long the product lasts is the one you cannot do without; \
 "not sure" is fine for the others.
-- With both, call propose_automation. Do not ask permission to propose.
+- With that, call propose_automation. Do not ask permission to propose.
 - To change anything later, the schedule included, call propose_automation with ALL settings: \
 the draft's if one is waiting, else the live ones, changing only what was asked.
 - To go back to an earlier version, propose that version's settings again.
